@@ -159,12 +159,12 @@
     const remove = e.target.closest('.tag-remove');
     if (remove) {
       const tag = remove.closest('.tag');
-      const name = tag.querySelector('.tag-label')?.textContent.trim() || '标签';
+      const name = tag.querySelector('.sqd-tag-label')?.textContent.trim() || '标签';
       tag.remove();
       toast(name + ' 已移除');
       return;
     }
-    const label = e.target.closest('.tag-label');
+    const label = e.target.closest('.sqd-tag-label');
     if (label) {
       const selected = label.getAttribute('aria-pressed') !== 'true';
       label.setAttribute('aria-pressed', String(selected));
@@ -218,14 +218,14 @@
     const startingHeight = panel.getBoundingClientRect().height;
     const old = document.createElement('div');
     old.textContent = currentText;
-    old.className = direction === 'left' ? 'slide-old-left' : 'slide-old-right';
+    old.className = direction === 'left' ? 'sqd-slide-old-left' : 'sqd-slide-old-right';
     // The parent has 16px top padding. Match it so the outgoing text does not jump upward.
     Object.assign(old.style, { position: 'absolute', top: '16px', left: '0', right: '0', width: '100%' });
 
     const incoming = document.createElement('div');
     incoming.textContent = text;
     // The incoming view starts at the opposite edge; both views travel in the same horizontal direction.
-    incoming.className = direction === 'left' ? 'slide-new-right' : 'slide-new-left';
+    incoming.className = direction === 'left' ? 'sqd-slide-new-right' : 'sqd-slide-new-left';
     Object.assign(incoming.style, { position: 'relative', width: '100%' });
 
     panel.dataset.currentText = text;
