@@ -20,11 +20,11 @@
     });
   }
   function dismissToast(el) {
-    if (!el || el.classList.contains('leaving')) return;
+    if (!el || el.classList.contains('sqd-leaving')) return;
     clearTimeout(toastTimers.get(el));
     const finish = () => {
       if (!el.isConnected) return;
-      const remaining = $$('.toast', toastStack).filter(item => item !== el).map(item => ({el:item, top:item.getBoundingClientRect().top}));
+      const remaining = $$('.sqd-toast', toastStack).filter(item => item !== el).map(item => ({el:item, top:item.getBoundingClientRect().top}));
       el.remove();
       animateStackShift(remaining);
     };
@@ -32,21 +32,21 @@
     el.addEventListener('animationend', e => {
       if (e.target === el && e.animationName === 'toastSlideOut') finish();
     });
-    el.classList.add('leaving');
+    el.classList.add('sqd-leaving');
     // Fallback for reduced-motion settings or browsers that skip animationend.
     setTimeout(finish, 320);
   }
   function toast(message, kind='info') {
-    const previous = $$('.toast:not(.leaving)', toastStack).map(el => ({el, top:el.getBoundingClientRect().top}));
+    const previous = $$('.sqd-toast:not(.sqd-leaving)', toastStack).map(el => ({el, top:el.getBoundingClientRect().top}));
     const el = document.createElement('div');
-    el.className = 'toast' + (kind === 'warning' ? ' toast-warning' : kind === 'error' ? ' toast-error' : '');
+    el.className = 'sqd-toast' + (kind === 'warning' ? ' toast-warning' : kind === 'error' ? ' toast-error' : '');
     el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
     const text = document.createElement('div');
-    text.className = 'toast-message';
+    text.className = 'sqd-toast-message';
     text.textContent = String(message);
     const close = document.createElement('button');
     close.type = 'button';
-    close.className = 'toast-close';
+    close.className = 'sqd-toast-close';
     close.setAttribute('aria-label', '关闭通知');
     close.innerHTML = '&times;';
     close.addEventListener('click', () => dismissToast(el));
@@ -80,14 +80,14 @@
     const soft = color === '#f0a30a' ? '#fff0cc' : color === '#00aba9' ? '#d5f2f1' : color === '#008a00' ? '#dff1df' : color === '#e51400' ? '#f9dfdc' : color === '#603cba' ? '#e9e1fa' : '#dceefb';
     document.documentElement.style.setProperty('--accent-soft', soft);
     $('#tokenAccent').textContent = color;
-    $$('.color-swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
+    $$('.sqd-color-swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
   }
   $('#accentToggle').addEventListener('click', () => {
     accentIndex = (accentIndex + 1) % accents.length;
     setAccent(accents[accentIndex]);
     toast('强调色已切换');
   });
-  $$('.color-swatch').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.color)));
+  $$('.sqd-color-swatch').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.color)));
 
   // Toggle buttons
   const toggleNames = {boldBtn:'粗体', italicBtn:'斜体', pinBtn:'固定'};
@@ -96,7 +96,7 @@
     b.addEventListener('click', () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(on));
-      b.classList.toggle('toggled', on);
+      b.classList.toggle('sqd-toggled', on);
       $('#toggleStatus').textContent = toggleNames[id] + (on ? '：已启用' : '：已关闭');
     });
   });
@@ -129,7 +129,7 @@
     e.preventDefault();
     const q = $('#searchInput').value.trim();
     if (!q) { $('#searchResult').textContent = '请输入要搜索的内容。'; return; }
-    const matches = $$('main .demo').filter(d => d.innerText.toLowerCase().includes(q.toLowerCase()));
+    const matches = $$('main .sqd-demo').filter(d => d.innerText.toLowerCase().includes(q.toLowerCase()));
     $('#searchResult').textContent = `搜索“${q}”：在 ${matches.length} 个控件示例中找到匹配内容。`;
     if (matches[0]) matches[0].scrollIntoView({behavior:'smooth',block:'center'});
   });
@@ -187,7 +187,7 @@
   function drawRating() {
     $$('#rating button').forEach(b => {
       const on = Number(b.dataset.value) <= rating;
-      b.classList.toggle('on', on);
+      b.classList.sqd-toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
     });
     $('#ratingValue').textContent = rating ? `${rating} / 5` : '未评分';
@@ -271,7 +271,7 @@
     slideSwap($('#pivotBody'), pivotCopy[tab.dataset.pivot], direction);
   }));
   // Accordion
-  $$('.accordion-trigger').forEach(trigger => trigger.addEventListener('click', () => {
+  $$('.sqd-accordion-trigger').forEach(trigger => trigger.addEventListener('click', () => {
     const panel = trigger.nextElementSibling;
     const open = trigger.getAttribute('aria-expanded') === 'true';
     trigger.setAttribute('aria-expanded', String(!open));
@@ -279,12 +279,12 @@
     trigger.lastElementChild.textContent = open ? '＋' : '−';
   }));
   function initComboBox(combo) {
-    const trigger = $('.combobox-trigger', combo);
-    const popup = $('.combobox-popup', combo);
-    const valueLabel = $('.combobox-value', combo);
+    const trigger = $('.sqd-combobox-trigger', combo);
+    const popup = $('.sqd-combobox-popup', combo);
+    const valueLabel = $('.sqd-combobox-value', combo);
     const hiddenId = combo.id === 'selectCombo' ? 'selectField' : (combo.id === 'overlayCombo' ? 'overlayComboValueField' : combo.dataset.valueTarget);
     const hiddenValue = hiddenId ? $('#'+hiddenId) : null;
-    const options = $$('.combobox-option', popup);
+    const options = $$('.sqd-combobox-option', popup);
     if (!trigger || !popup || !valueLabel || !options.length) return;
     let selectedIndex = Math.max(0, options.findIndex(option => option.getAttribute('aria-selected') === 'true'));
     let activeIndex = selectedIndex;
@@ -313,7 +313,7 @@
     function setActive(index, focusOption = true) {
       activeIndex = (index + options.length) % options.length;
       options.forEach((option, i) => {
-        option.classList.toggle('is-active', i === activeIndex);
+        option.classList.toggle('sqd-is-active', i === activeIndex);
         option.tabIndex = -1;
       });
       const active = options[activeIndex];
@@ -325,9 +325,9 @@
     function open(preferIndex = selectedIndex) {
       clearTimeout(closeTimer);
       sizeToLongestItem();
-      popup.classList.remove('is-closing');
-      combo.classList.add('open');
-      combo.closest('.demo')?.classList.add('combo-host-open');
+      popup.classList.remove('sqd-is-closing');
+      combo.classList.add('sqd-open');
+      combo.closest('.sqd-demo')?.classList.add('sqd-combo-host-open');
       popup.hidden = false;
       popup.style.animation = 'none';
       void popup.offsetWidth;
@@ -338,15 +338,15 @@
 
     function close(restoreFocus = false) {
       if (popup.hidden) return;
-      combo.classList.remove('open');
-      combo.closest('.demo')?.classList.remove('combo-host-open');
-      popup.classList.add('is-closing');
+      combo.classList.remove('sqd-open');
+      combo.closest('.sqd-demo')?.classList.remove('sqd-combo-host-open');
+      popup.classList.add('sqd-is-closing');
       trigger.setAttribute('aria-expanded', 'false');
       trigger.removeAttribute('aria-activedescendant');
       clearTimeout(closeTimer);
       closeTimer = setTimeout(() => {
         popup.hidden = true;
-        popup.classList.remove('is-closing');
+        popup.classList.remove('sqd-is-closing');
       }, 160);
       if (restoreFocus) trigger.focus({preventScroll:true});
     }
@@ -396,7 +396,7 @@
       }
     });
   }
-  $$('.combobox').forEach(initComboBox);
+  $$('.sqd-combobox').forEach(initComboBox);
 
   // Selectable list
   $$('#listView li').forEach(item => {
@@ -421,13 +421,13 @@
     e.preventDefault();
     const input = $('#validateEmail');
     if (input.checkValidity()) {
-      input.classList.remove('error');
+      input.classList.remove('sqd-error');
       $('#emailHelp').textContent = '邮箱格式正确。';
       $('#emailHelp').style.color = 'var(--success)';
       $('#validationResult').textContent = '验证通过 ✓';
       toast('邮箱验证通过','success');
     } else {
-      input.classList.add('error');
+      input.classList.add('sqd-error');
       $('#emailHelp').textContent = '请输入有效的邮箱地址。';
       $('#emailHelp').style.color = 'var(--danger)';
       $('#validationResult').textContent = '请检查输入';
@@ -439,8 +439,8 @@
   function setupDialog(backdropId, openId, cancelId, confirmId, successMessage) {
     const backdrop = $('#'+backdropId);
     let previousFocus = null;
-    const open = () => { previousFocus = document.activeElement; backdrop.classList.add('open'); $('#'+cancelId).focus(); };
-    const close = () => { backdrop.classList.remove('open'); if (previousFocus) previousFocus.focus(); };
+    const open = () => { previousFocus = document.activeElement; backdrop.classList.add('sqd-open'); $('#'+cancelId).focus(); };
+    const close = () => { backdrop.classList.remove('sqd-open'); if (previousFocus) previousFocus.focus(); };
     $('#'+openId).addEventListener('click', open);
     $('#'+cancelId).addEventListener('click', close);
     $('#'+confirmId).addEventListener('click', () => { close(); toast(successMessage,'success'); });
@@ -451,8 +451,8 @@
   const bottomDialog = setupDialog('bottomDialogBackdrop','openBottomDialog','cancelBottomDialog','confirmBottomDialog','已确认底部对话框操作');
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape') {
-      if(centerDialog.backdrop.classList.contains('open')) centerDialog.close();
-      if(bottomDialog.backdrop.classList.contains('open')) bottomDialog.close();
+      if(centerDialog.backdrop.classList.contains('sqd-open')) centerDialog.close();
+      if(bottomDialog.backdrop.classList.contains('sqd-open')) bottomDialog.close();
     }
   });
 
@@ -468,7 +468,7 @@
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.hash === '#'+entry.target.id));
+        if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('sqd-active', a.hash === '#'+entry.target.id));
       });
     }, {rootMargin:'-18% 0px -70% 0px'});
     sections.forEach(s => observer.observe(s));
