@@ -156,9 +156,9 @@
   }));
   // Tags: click the label to toggle selection; the separate × button removes the tag.
   $('#tags').addEventListener('click', e => {
-    const remove = e.target.closest('.tag-remove');
+    const remove = e.target.closest('.sqd-tag-remove');
     if (remove) {
-      const tag = remove.closest('.tag');
+      const tag = remove.closest('.sqd-tag');
       const name = tag.querySelector('.sqd-tag-label')?.textContent.trim() || '标签';
       tag.remove();
       toast(name + ' 已移除');
