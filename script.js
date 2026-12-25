@@ -80,14 +80,14 @@
     const soft = color === '#f0a30a' ? '#fff0cc' : color === '#00aba9' ? '#d5f2f1' : color === '#008a00' ? '#dff1df' : color === '#e51400' ? '#f9dfdc' : color === '#603cba' ? '#e9e1fa' : '#dceefb';
     document.documentElement.style.setProperty('--accent-soft', soft);
     $('#tokenAccent').textContent = color;
-    $('.sqd-color-swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
+    $$('.sqd-color-swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
   }
   $('#accentToggle').addEventListener('click', () => {
     accentIndex = (accentIndex + 1) % accents.length;
     setAccent(accents[accentIndex]);
     toast('强调色已切换');
   });
-  $('.sqd-color-swatch').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.color)));
+  $$('.sqd-color-swatch').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.color)));
 
   // Toggle buttons
   const toggleNames = {boldBtn:'粗体', italicBtn:'斜体', pinBtn:'固定'};
@@ -135,7 +135,7 @@
   });
 
   // Radio theme demo
-  $('input[name="themeMode"]').forEach(r => r.addEventListener('change', () => {
+  $$('input[name="themeMode"]').forEach(r => r.addEventListener('change', () => {
     $('#radioStatus').textContent = '当前选择：' + ({light:'浅色主题',dark:'深色主题',system:'跟随系统（演示）'}[r.value]);
     if (r.value === 'light' || r.value === 'dark') {
       document.documentElement.dataset.theme = r.value;
@@ -185,14 +185,14 @@
   // Rating
   let rating = 0;
   function drawRating() {
-    $('#rating button').forEach(b => {
+    $$('#rating button').forEach(b => {
       const on = Number(b.dataset.value) <= rating;
       b.classList.toggle('sqd-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
     $('#ratingValue').textContent = rating ? `${rating} / 5` : '未评分';
   }
-  $('#rating button').forEach(b => b.addEventListener('click', () => { rating = Number(b.dataset.value); drawRating(); }));
+  $$('#rating button').forEach(b => b.addEventListener('click', () => { rating = Number(b.dataset.value); drawRating(); }));
   // Stepper
   let step = 3;
   function drawStep() { $('#stepValue').textContent = step; $('#stepDown').disabled = step <= 0; $('#stepUp').disabled = step >= 99; }
@@ -248,11 +248,11 @@
   };
   let activeTabIndex = 0;
   const tabKeys = ['overview','details','settings'];
-  $('[data-tab]').forEach((tab, index) => tab.addEventListener('click', () => {
+  $$('[data-tab]').forEach((tab, index) => tab.addEventListener('click', () => {
     if (index === activeTabIndex) return;
     const direction = index > activeTabIndex ? 'left' : 'right';
     activeTabIndex = index;
-    $('[data-tab]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    $$('[data-tab]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
     slideSwap($('#tabPanel'), tabCopy[tab.dataset.tab], direction);
   }));
   const pivotCopy = {
@@ -263,15 +263,15 @@
   };
   const pivotKeys = ['messages','recent','favorites','missed'];
   let activePivotIndex = 0;
-  $('[data-pivot]').forEach((tab, index) => tab.addEventListener('click', () => {
+  $$('[data-pivot]').forEach((tab, index) => tab.addEventListener('click', () => {
     if (index === activePivotIndex) return;
     const direction = index > activePivotIndex ? 'left' : 'right';
     activePivotIndex = index;
-    $('[data-pivot]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    $$('[data-pivot]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
     slideSwap($('#pivotBody'), pivotCopy[tab.dataset.pivot], direction);
   }));
   // Accordion
-  $('.sqd-accordion-trigger').forEach(trigger => trigger.addEventListener('click', () => {
+  $$('.sqd-accordion-trigger').forEach(trigger => trigger.addEventListener('click', () => {
     const panel = trigger.nextElementSibling;
     const open = trigger.getAttribute('aria-expanded') === 'true';
     trigger.setAttribute('aria-expanded', String(!open));
@@ -396,12 +396,12 @@
       }
     });
   }
-  $('.sqd-combobox').forEach(initComboBox);
+  $$('.sqd-combobox').forEach(initComboBox);
 
   // Selectable list
-  $('#listView li').forEach(item => {
+  $$('#listView li').forEach(item => {
     const select = () => {
-      $('#listView li').forEach(li => { li.style.background=''; li.setAttribute('aria-pressed','false'); });
+      $$('#listView li').forEach(li => { li.style.background=''; li.setAttribute('aria-pressed','false'); });
       item.style.background = 'var(--accent-soft)';
       item.setAttribute('aria-pressed','true');
       $('#listStatus').textContent = '已选择：' + item.innerText.replace(/\s+/g,' ').trim();
