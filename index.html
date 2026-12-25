@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simped Design Gallery</title>
+<style>
+:root {
+  color-scheme: light;
+  --accent:#0078d7; --accent-hover:#006cc1; --accent-soft:#dceefb;
+  --bg:#f2f2f2; --panel:#fff; --surface:#f7f7f7; --text:#212121;
+  --muted:#666; --subtle:#999; --line:#ccc; --line-strong:#888;
+  --success:#008a00; --warning:#e3a21a; --danger:#e51400;
+  --shadow:0 8px 24px rgba(0,0,0,.16);
+  --font:"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+}
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#171717; --panel:#222; --surface:#2c2c2c; --text:#f3f3f3;
+  --muted:#c0c0c0; --subtle:#929292; --line:#555; --line-strong:#888;
+  --accent-soft:#153e5d; --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.42}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.appbar{height:54px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 max(22px,calc((100% - 1280px)/2));position:sticky;top:0;z-index:20}
+.brand{font-size:19px;font-weight:300;letter-spacing:.2px;white-space:nowrap}
+.brand strong{font-weight:600;color:var(--accent)}
+.topnote{color:var(--muted);font-size:12px}
+.appbar-spacer{flex:1}
+.icon-button{border:0;background:transparent;color:var(--text);padding:8px 10px;font-size:18px}
+.icon-button:hover{background:var(--surface)}
+.layout{max-width:1280px;margin:auto;padding:32px 24px 60px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:42px}
+.sidebar{align-self:start;position:sticky;top:82px}
+.sidebar-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 10px}
+.nav{display:grid;gap:2px}
+.nav a{color:var(--text);padding:8px 12px;border-left:3px solid transparent;font-size:14px}
+.nav a:hover{background:var(--panel);text-decoration:none}
+.nav a.active{border-color:var(--accent);background:var(--panel);color:var(--accent)}
+.intro{padding:8px 0 28px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;color:var(--accent);letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,56px);font-weight:200;letter-spacing:-1.8px;line-height:1.12;margin:8px 0 12px}
+h2{font-size:28px;font-weight:300;margin:0 0 5px;letter-spacing:-.5px}
+h3{font-size:17px;font-weight:400;margin:0 0 5px}
+.lead{font-size:16px;color:var(--muted);max-width:720px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);padding:3px 8px;font-size:11px;color:var(--muted);letter-spacing:.3px}
+.section{scroll-margin-top:80px;margin:0 0 42px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}
+.section-head p{color:var(--muted);margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.demo{background:var(--panel);border:1px solid var(--line);padding:19px 20px;min-width:0}
+.demo.full{grid-column:1/-1}
+.demo-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.button-showcase{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.button-showcase .btn{flex:0 0 auto}
+.demo-desc{font-size:12px;color:var(--muted);margin:0 0 17px}
+.sample{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.button-disabled-row{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:10px;padding-top:5px;border-top:1px solid var(--line);margin-top:3px}
+.stack{display:grid;gap:12px}
+.stack-sm{display:grid;gap:7px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spacer{flex:1}
+.caption{font-size:12px;color:var(--muted)}
+.btn{position:relative;isolation:isolate;min-height:36px;border:2px solid #000;padding:5px 16px;background:transparent;color:var(--text);border-radius:0;overflow:hidden;transition:transform .1s ease,color .1s ease,border-color .1s ease}
+.btn:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.62);opacity:0;z-index:-1;transition:none}
+.btn:hover:before{opacity:1}
+.btn:active:before,.btn:active:hover:before{opacity:0!important}
+.btn:active{background:#000!important;background-image:none!important;color:#fff!important;border-color:#000!important;transform:scale(.985)}
+.btn.secondary{background:transparent;color:var(--text);border:2px solid #000}
+.btn.secondary:hover{background-color:transparent;background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78));border-color:#000;color:var(--text)}
+.btn.secondary:active{background:#000;background-image:none;color:#fff;border-color:#000}
+.btn:not(.secondary):not(.flat){background:var(--accent);color:#fff;border:2px solid #000}
+.btn:not(.secondary):not(.flat):hover{background:var(--accent)}
+.btn:not(.secondary):not(.flat):active{background:#000;color:#fff;border-color:#000}
+.btn.flat{background:transparent;color:var(--accent);padding-inline:8px;border:2px solid #000}
+.btn.flat:before{background:rgba(255,255,255,.55);opacity:0}
+.btn.flat:hover:before{opacity:1}
+.btn.danger{background:var(--danger)!important;color:#fff;border:2px solid #000!important}
+.btn.danger:hover{background:var(--danger)!important}
+.btn.danger:active{background:#000!important;color:#fff!important;border-color:#000!important}
+.btn.success{background:var(--success);border:2px solid #000}
+.btn:disabled{background:var(--surface)!important;background-image:none!important;color:#888!important;border:2px solid #000!important;opacity:.48;transition:none!important;animation:none!important;transform:none!important;box-shadow:none!important}
+.btn:disabled:before,.btn:disabled:hover:before,.btn:disabled:active:before{display:none!important;opacity:0!important}
+.btn:disabled:active:before{content:none!important}
+.btn:disabled:hover,.btn:disabled:active{background:var(--surface)!important;color:#888!important;border-color:#000!important;transform:none!important;box-shadow:none!important}
+.btn.small{min-height:28px;padding:2px 10px;font-size:13px}
+.btn.large{min-height:46px;padding:8px 22px;font-size:17px}
+.btn.square{width:38px;padding:0;font-size:20px}
+.btn.toggled{background:var(--text);color:var(--panel)}
+.text-link{color:var(--accent);border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.field{width:100%;min-height:38px;border:1px solid var(--line-strong);border-bottom:2px solid var(--line-strong);border-radius:0;background:var(--panel);color:var(--text);padding:7px 9px;outline:none}
+.field:hover{border-bottom-color:var(--text)}
+.field:focus{border-color:var(--accent);border-bottom:2px solid var(--accent)}
+.field::placeholder{color:var(--subtle)}
+.field.error{border-bottom-color:var(--danger)}
+.field:disabled{background:var(--surface)}
+textarea.field{resize:vertical;min-height:86px}
+label.field-label{display:block;font-size:13px;margin-bottom:5px}
+.field-help{font-size:12px;color:var(--muted);margin-top:5px}
+.checkline{display:flex;align-items:center;gap:9px;min-height:27px;cursor:pointer}
+.checkline input{appearance:none;width:19px;height:19px;flex:0 0 19px;margin:0;border:2px solid #333;border-radius:0;background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:none}
+.checkline input:hover{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent-soft)}
+.checkline input:checked{background:var(--panel);border-color:var(--accent)}
+.checkline input[type="checkbox"]:checked:after{content:"";width:16px;height:11px;background:var(--accent);clip-path:polygon(0 45%,14% 25%,38% 52%,82% 0,100% 16%,40% 100%);transform:none;animation:none}
+.checkline input[type=radio]{border-radius:50%;position:relative}
+.checkline input[type=radio]:checked{background:var(--panel);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
+.checkline input[type=radio]:checked:after{content:"";width:9px;height:9px;background:var(--accent);border-radius:50%;animation:checkPop .12s ease both}
+@keyframes checkPop{from{transform:scale(.65)}to{transform:scale(1)}}
+.checkline input:disabled+span{opacity:.45}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle-track{width:44px;height:22px;border:2px solid #000;position:relative;display:inline-block;transition:background .12s,border-color .12s;box-sizing:border-box}
+.toggle-track:after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;background:var(--muted);transition:transform .12s,background .12s}
+.toggle input:checked+.toggle-track{background:var(--accent);border-color:#000}
+.toggle input:checked+.toggle-track:after{background:white;transform:translateX(20px)}
+.toggle input:focus-visible+.toggle-track{outline:2px solid var(--accent);outline-offset:3px}
+.toggle input:disabled+.toggle-track{opacity:.4}
+/* UWP-inspired ComboBox: in-flow expand, button-consistent feedback */
+.demo.combo-host-open{position:relative;z-index:12}
+.combobox{position:relative;display:inline-block;vertical-align:top;width:max-content;max-width:100%;min-width:0}
+.combobox-trigger{position:relative;isolation:isolate;display:flex;align-items:stretch;justify-content:space-between;width:100%;height:36px;min-height:36px;padding:0;border:2px solid #000;border-radius:0;background:var(--panel);color:var(--text);text-align:left;overflow:hidden;transition:none;font-size:13px}
+.combobox-trigger::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.08);opacity:0;z-index:0;pointer-events:none;transition:none}
+.combobox-trigger:hover::before{opacity:1}
+.combobox-trigger:active,.combobox-trigger:active:hover{background:#000!important;background-image:none!important;color:#fff;border-color:#000;transform:none}
+.combobox-trigger:active::before,.combobox-trigger:active:hover::before{opacity:0}
+.combobox-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.combobox-value,.combobox-arrow{position:relative;z-index:1}
+.combobox-value{display:flex;align-items:center;flex:1;min-width:0;padding:5px 9px;white-space:nowrap}
+.combobox-arrow{display:grid;place-items:center;flex:0 0 22px;border-left:0;color:inherit}
+.combobox-chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.combobox.open .combobox-chevron{transform:rotate(225deg);margin-top:4px}
+/* The option view covers the control at its exact origin; opening/closing is nonlinear and does not push layout. */
+.combobox-popup{position:absolute;top:0;left:0;z-index:20;width:100%;max-height:220px;overflow-y:auto;margin:0;padding:0;border:2px solid #000;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.18);transform-origin:top center;animation:comboExpand .18s cubic-bezier(.16,1,.3,1) both}
+.combobox-popup.is-closing{animation:comboCollapse .15s cubic-bezier(.4,0,.8,.2) both}
+.combobox-popup[hidden]{display:none!important}
+@keyframes comboExpand{from{opacity:0;transform:scaleY(.88)}to{opacity:1;transform:scaleY(1)}}
+@keyframes comboCollapse{from{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(.88)}}
+.combobox-option{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;min-width:max-content;min-height:31px;padding:5px 9px;border:1px solid transparent;background:var(--panel);color:var(--text);text-align:left;white-space:nowrap;cursor:pointer;overflow:hidden;transition:none;font-size:13px}
+.combobox-option::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.78);opacity:0;z-index:0;pointer-events:none;transition:none}
+.combobox-option>span{position:relative;z-index:1}
+.combobox-option:hover::before,.combobox-option:focus-visible::before,.combobox-option.is-active::before{opacity:1}
+.combobox-option:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.combobox-option[aria-selected="true"]{background:color-mix(in srgb, var(--accent) 88%, transparent);color:#fff;border-color:#000}
+.combobox-option[aria-selected="true"]:hover::before,.combobox-option[aria-selected="true"]:focus-visible::before,.combobox-option[aria-selected="true"].is-active::before{opacity:.2}
+.combobox-option:active,.combobox-option:active:hover{background:#000!important;color:#fff!important;border-color:#000!important}
+.combobox-option:active::before,.combobox-option:active:hover::before{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.combobox-chevron,.combobox-popup{animation:none!important;transition:none!important}}
+.range{appearance:none;width:100%;height:26px;padding:0 4px;background:transparent;border:1px solid #000;box-sizing:border-box;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--accent) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
+.range::-moz-range-track{height:4px;background:linear-gradient(to right,var(--accent) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
+.range::-webkit-slider-thumb{appearance:none;width:14px;height:8px;border-radius:0;background:var(--accent);margin-top:-2px;border:1px solid #000;box-shadow:none}
+.range::-moz-range-thumb{width:14px;height:8px;border:1px solid #000;border-radius:0;background:var(--accent);box-shadow:none}
+.range-value{font-variant-numeric:tabular-nums;color:var(--accent);min-width:35px;text-align:right}
+.progress{height:6px;background:var(--line);overflow:hidden;width:100%;border:1px solid #000;box-sizing:border-box}
+.progress>span{display:block;height:100%;width:var(--progress,60%);background:var(--accent);transition:width .18s ease}
+.progress.indeterminate>span{width:35%;animation:loading 1.3s ease-in-out infinite}
+@keyframes loading{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rating{display:flex;gap:2px}
+.rating button{border:0;background:none;padding:0 2px;color:var(--line-strong);font-size:27px;line-height:1;cursor:pointer;text-shadow:0 1px 0 var(--panel);transition:transform .12s,color .12s}
+.rating button.on{color:var(--accent)}
+.rating button:hover{transform:translateY(-2px) scale(1.08)}
+.rating button:not(.on){color:transparent;-webkit-text-stroke:1px var(--line-strong)}
+.tabs{display:flex;border-bottom:2px solid var(--line);gap:0}
+.tabs button{border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--muted);padding:10px 15px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--text)}
+.tab-panel{padding:16px 0 2px}
+.pivot{overflow:hidden}
+.pivot-head{display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--line)}
+.pivot-head button{white-space:nowrap;border:0;background:none;color:var(--muted);font-size:20px;font-weight:300;padding:10px 0}
+.pivot-head button[aria-selected=true]{color:var(--accent);font-weight:500}
+.pivot-body{padding:16px 0;min-height:56px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.list li:hover{background:var(--surface)}
+.list li:last-child{border-bottom:0}
+.list-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:17px;flex:0 0 auto}
+.list-sub{display:block;color:var(--muted);font-size:12px}
+.badge{display:inline-block;background:var(--accent);color:#fff;padding:1px 7px;font-size:11px}
+/* Choice chips: persistent selection is distinct from the temporary pressed state. */
+.btn.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:#000}
+.btn.chip[aria-pressed="true"]:hover{background:var(--accent);color:#fff;border-color:#000}
+.btn.chip:active,.btn.chip[aria-pressed="true"]:active{background:#000!important;color:#fff!important;border-color:#000!important;transform:scale(.985)}
+.btn.chip:active::before,.btn.chip[aria-pressed="true"]:active::before{opacity:0!important}
+
+/* Tags have a selectable label and a separate remove action. */
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:2px 3px 2px 8px;font-size:12px;background:transparent;color:var(--text);transition:background-color .12s ease,border-color .12s ease}
+.tag-label,.tag-remove{display:inline-flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;border:2px solid transparent;line-height:1;transition:none}
+.tag-label{background:transparent;color:inherit;padding:3px 4px}
+.tag-label:hover{background:rgba(255,255,255,.72)}
+.tag-label[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:#000}
+.tag-label[aria-pressed="true"]:hover{background:var(--accent);color:#fff}
+.tag-label:active,.tag-label[aria-pressed="true"]:active{background:#000!important;color:#fff!important;border-color:#000!important}
+.tag-remove{width:23px;height:23px;padding:0;background:transparent;color:inherit;font-size:17px}
+.tag-remove:hover{background:rgba(255,255,255,.78);border-color:#000}
+.tag-remove:active{background:#000!important;color:#fff!important;border-color:#000!important}
+.callout{border-left:4px solid var(--accent);background:var(--surface);padding:12px 14px}
+.callout.warning{border-color:var(--warning)}
+.callout.danger{border-color:var(--danger)}
+.callout.success{border-color:var(--success)}
+.breadcrumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.breadcrumb span{color:var(--muted)}
+.breadcrumb b{font-weight:400;color:var(--accent)}
+.accordion-item{border-bottom:1px solid var(--line)}
+.accordion-trigger{width:100%;display:flex;justify-content:space-between;text-align:left;padding:13px 0;border:0;background:none;color:var(--text)}
+.accordion-panel{padding:0 0 14px;color:var(--muted);font-size:13px}
+.menu{border:1px solid var(--line);width:min(100%,240px);background:var(--panel);box-shadow:var(--shadow);padding:4px 0}
+.menu button{display:flex;width:100%;align-items:center;gap:12px;padding:9px 14px;text-align:left;background:none;border:0;color:var(--text)}
+.menu button:hover{background:var(--accent);color:white}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.modal-backdrop{display:flex;visibility:hidden;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .2s ease,visibility .2s ease}
+.modal-backdrop.open{visibility:visible;pointer-events:auto;opacity:1}
+.dialog{background:var(--panel);color:var(--text);width:100%;max-width:none;max-height:75vh;overflow:auto;padding:28px max(24px,calc((100% - 860px)/2));box-shadow:var(--shadow);border-top:0;transform:none;opacity:0;transition:opacity .2s ease}
+.modal-backdrop.open .dialog{transform:none;opacity:1}
+.modal-backdrop.bottom-dialog-backdrop{align-items:flex-end;padding:0}
+.bottom-dialog-backdrop .dialog{width:100%;max-width:none;padding:28px max(24px,calc((100% - 860px)/2));transform:translateY(18px);border-top:0;transition:transform .2s ease,opacity .2s ease}
+.bottom-dialog-backdrop.open .dialog{transform:translateY(0)}
+.dialog h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.dialog p{color:var(--muted);margin:0 0 24px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:560px){.dialog{padding:24px 18px}.bottom-dialog-backdrop .dialog{padding:24px 18px}}
+.toast-stack{position:fixed;top:12px;right:0;width:min(360px,calc(100vw - 8px));display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
+.toast{position:relative;flex:0 0 auto;min-height:72px;width:100%;padding:12px 52px 12px 14px;background:var(--accent);color:#fff;border:0;box-shadow:1px 1px 2px rgba(0,0,0,.32);overflow-wrap:anywhere;pointer-events:auto;transform:translate(var(--toast-x,0px),var(--toast-y,0));transition:transform .24s cubic-bezier(.16,1,.3,1);will-change:transform}
+.toast.toast-warning{background:#f2c811;color:#1a1a1a}
+.toast.toast-error{background:#e51400;color:#fff}
+.toast-message{font-size:14px;line-height:1.45;text-align:left;padding:0;margin:0;white-space:pre-wrap}
+.toast-close{position:absolute;right:0;top:0;bottom:0;width:42px;border:0!important;border-left:0!important;background:transparent!important;color:inherit;display:grid;place-items:center;font-size:22px;line-height:1;padding:0;cursor:pointer;box-shadow:none!important;transition:none!important;transform:translateY(-6px)}
+.toast-close:hover,.toast-close:active{border:0!important;border-left:0!important;background:transparent!important;box-shadow:none!important;transform:translateY(-6px)!important}
+.toast-close:focus:not(:focus-visible){outline:none}
+.toast.show{--toast-x:0px}
+.toast.leaving{pointer-events:none;animation:toastSlideOut .24s cubic-bezier(.16,1,.3,1) forwards;transition:none!important}
+@keyframes toastSlideOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100% + 12px),0,0)}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none!important}.toast.leaving{animation-duration:.01ms!important}.toast-popup{animation:none!important}}
+/* Visibility-first secondary button hover; pressing always wins over hover. */
+.btn.secondary:hover:not(:active):not(:disabled){background-color:var(--panel)!important;background-image:linear-gradient(rgba(0,0,0,.09),rgba(0,0,0,.09))!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
+.btn.secondary:active,.btn.secondary:active:hover{background:#000!important;background-image:none!important;color:#fff!important;border-color:#000!important;box-shadow:none!important}
+.btn.secondary:disabled,.btn.secondary:disabled:hover,.btn.secondary:disabled:active{background:var(--surface)!important;background-image:none!important;box-shadow:none!important}
+
+.date-row{display:flex;gap:8px;align-items:center}
+.color-swatch{width:25px;height:25px;border:0;cursor:pointer;outline:1px solid transparent;outline-offset:2px}
+.color-swatch[aria-pressed=true]{outline-color:var(--text)}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--surface)}
+td{color:var(--muted)}
+.code{font-family:Consolas,monospace;font-size:12px;background:var(--surface);padding:2px 5px}
+.footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:18px;padding:24px 18px 48px}.sidebar{position:static}.nav{display:flex;overflow:auto;padding-bottom:8px}.nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}.nav a.active{border-bottom-color:var(--accent)}.sidebar-label{display:none}.appbar{padding:0 18px}.topnote{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.demo.full{grid-column:auto}.demo{padding:16px}.section-head{align-items:start;flex-direction:column}.appbar{gap:10px}.brand{font-size:17px}.layout{padding-inline:14px}h1{font-size:42px}.intro{padding-bottom:22px}}
+
+.btn,.field,.checkline input,.toggle-track,.toggle-track:after,.color-swatch,
+.tabs button,.pivot-head button,.list li,.accordion-panel,.menu,.tag,
+.list-icon,.badge,.callout,.tab-panel,.pivot-body,.demo,.nav a {
+  transition-duration:.16s;
+}
+.btn:disabled{transition:none!important;animation:none!important}
+.tab-panel,.pivot-body{position:relative;overflow:hidden;min-height:52px;transform:none}
+.slide-old-left,.slide-old-right,.slide-new-left,.slide-new-right{will-change:transform;backface-visibility:hidden}
+.slide-old-left{animation:slideOutLeft .22s cubic-bezier(.2,.75,.25,1) both}
+.slide-old-right{animation:slideOutRight .22s cubic-bezier(.2,.75,.25,1) both}
+.slide-new-left{animation:slideInLeft .22s cubic-bezier(.2,.75,.25,1) both}
+.slide-new-right{animation:slideInRight .22s cubic-bezier(.2,.75,.25,1) both}
+@keyframes slideOutLeft{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+@keyframes slideOutRight{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}
+@keyframes slideInLeft{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes slideInRight{from{transform:translate3d(100%,0,0)}to{transform:translate3d(0,0,0)}}
+.accordion-panel:not([hidden]){animation:viewIn .16s ease both}
+.list li{transition:background-color .14s ease,transform .14s ease}
+.list li[aria-pressed=true]{transform:translateX(2px)}
+.menu:not([hidden]){animation:menuIn .14s ease both;transform-origin:top left}
+.demo{animation:cardIn .22s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand"><strong>Simple</strong> / Design</div>
+  <div class="topnote">Control Gallery</div>
+  <div class="appbar-spacer"></div>
+  <button class="icon-button" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">☼</button>
+  <button class="icon-button" id="accentToggle" aria-label="切换强调色" title="切换强调色">◉</button>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-label">CONTROL CATALOG</p>
+    <nav class="nav" id="nav">
+      <a href="#buttons" class="active">Buttons</a>
+      <a href="#inputs">Text inputs</a>
+      <a href="#selection">Selection</a>
+      <a href="#range">Range & progress</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#data">Lists & data</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#overlays">Overlays</a>
+      <a href="#misc">Other controls</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="intro">
+      <div class="eyebrow">Simped Design Gallery / 01—09</div>
+      <h1>Controls<span style="color:var(--accent)">.</span></h1>
+      <p class="lead">很大程度上继承了Metro Design，且为Web设计的简约UI</p>
+      <div class="meta-row"><span class="pill">WEB APPLICATION</span><span class="pill">VANILLA CSS + JS</span><span class="pill">RESPONSIVE</span><span class="pill">INTERACTIVE</span></div>
+    </header>
+
+    <section class="section" id="buttons">
+      <div class="section-head"><div><h2>Buttons</h2><p>基础交互</p></div><span class="pill">01 / ACTIONS</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Button styles</div><p class="demo-desc">Primary / Secondary / Destructive / Disabled</p><div class="button-showcase"><button class="btn" data-toast="主要按钮已点击">主要按钮</button><button class="btn secondary" data-toast="次要按钮已点击">次要按钮</button><button class="btn danger" data-toast="危险按钮已点击">危险按钮</button><button class="btn" disabled>禁用按钮</button></div></article>
+        <article class="demo"><div class="demo-title">Sizes & states</div><p class="demo-desc">Small / Default / Large</p><div class="sample"><button class="btn small" data-toast="Small button">小型</button><button class="btn" data-toast="Default button">默认</button><button class="btn large" data-toast="Large button">大型</button></div></article>
+        <article class="demo"><div class="demo-title">Toggle button</div><p class="demo-desc">按下状态会保持，适用于工具栏命令</p><div class="sample"><button class="btn secondary" id="boldBtn" aria-pressed="false"><b>B</b></button><button class="btn secondary" id="italicBtn" aria-pressed="false"><i>I</i></button><button class="btn secondary" id="pinBtn" aria-pressed="false">⌖ 固定</button></div><p class="field-help" id="toggleStatus">尚未选择工具。</p></article>
+        <article class="demo"><div class="demo-title">Icon & split actions</div><p class="demo-desc">轻量图标按钮和主次命令组合</p><div class="sample"><button class="btn square" aria-label="添加" data-toast="已触发添加">＋</button><button class="btn square secondary" aria-label="搜索" data-toast="已触发搜索">⌕</button><button class="btn" data-toast="已保存">保存</button><button class="btn secondary" id="splitMenuBtn">更多 ▾</button></div><div id="splitMenu" class="menu" hidden style="margin-top:12px"><button data-toast="编辑">✎ 编辑</button><button data-toast="复制">▢ 复制</button><button data-toast="分享">↗ 分享</button></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="inputs">
+      <div class="section-head"><div><h2>Text inputs</h2><p>文本、搜索、数字、日期与多行输入</p></div><span class="pill">02 / INPUT</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Text field</div><p class="demo-desc">默认、聚焦、禁用与错误状态</p><div class="stack"><div><label class="field-label" for="nameField">姓名</label><input class="field" id="nameField" placeholder="请输入姓名"><div class="field-help">使用简短、明确的字段标签。</div></div><div><label class="field-label" for="disabledField">只读示例</label><input class="field" id="disabledField" value="此字段已禁用" disabled></div><div><label class="field-label" for="errorField">邮箱地址</label><input class="field error" id="errorField" value="not-an-email" aria-invalid="true"><div class="field-help" style="color:var(--danger)">请输入有效的邮箱地址。</div></div></div></article>
+        <article class="demo"><div class="demo-title">Search box</div><p class="demo-desc">输入后按 Enter 或点击搜索</p><form id="searchForm" class="row"><input class="field" id="searchInput" placeholder="搜索控件…" aria-label="搜索控件" style="flex:1;min-width:120px"><button class="btn" type="submit">⌕ 搜索</button></form><p class="field-help" id="searchResult" aria-live="polite">试试输入 “button” 或 “toggle”。</p><div style="margin-top:20px"><label class="field-label" for="textarea">多行文本</label><textarea class="field" id="textarea" placeholder="写点什么…"></textarea></div></article>
+        <article class="demo"><div class="demo-title">Numeric & password</div><p class="demo-desc">原生输入语义，保留浏览器辅助能力</p><div class="stack"><div><label class="field-label" for="numberField">数量（1–99）</label><input class="field" id="numberField" type="number" min="1" max="99" value="8"></div><div><label class="field-label" for="passwordField">密码</label><div class="row"><input class="field" id="passwordField" type="password" value="67676767" style="flex:1;min-width:100px"><button class="btn secondary" id="revealPassword" type="button">显示</button></div></div><div><label class="field-label" for="urlField">网址</label><input class="field" id="urlField" type="url" placeholder="https://example.com"></div></div></article>
+        <article class="demo"><div class="demo-title">date/time</div><p class="demo-desc">日期与时间控件</p><div class="stack"><div><label class="field-label" id="selectComboLabel" for="selectComboTrigger">纪年</label><div class="combobox" id="selectCombo"><button type="button" class="combobox-trigger" id="selectComboTrigger" role="combobox" aria-labelledby="selectComboLabel" aria-haspopup="listbox" aria-expanded="false" aria-controls="selectComboPopup"><span class="combobox-value" id="selectComboValue">请选择</span><span class="combobox-arrow" aria-hidden="true"><span class="combobox-chevron"></span></span></button><div class="combobox-popup" id="selectComboPopup" role="listbox" aria-labelledby="selectComboLabel" hidden><button type="button" class="combobox-option" id="selectComboOption0" role="option" aria-selected="true" tabindex="-1" data-value="hyw"><span>凑数（</span></button><button type="button" class="combobox-option" id="selectComboOption1" role="option" aria-selected="false" tabindex="-1" data-value="B.C"><span>公元前</span></button><button type="button" class="combobox-option" id="selectComboOption2" role="option" aria-selected="false" tabindex="-1" data-value="Windows 8.1"><span>公元</span></button></div></div><input type="hidden" id="selectField" value="Windows 8"></div><div><label class="field-label" for="dateField">日期</label><input class="field" id="dateField" type="date" value="2026-10-11"></div><div><label class="field-label" for="timeField">时间</label><input class="field" id="timeField" type="time" value="09:30"></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="selection">
+      <div class="section-head"><div><h2>Selection</h2><p>复选框、单选框、开关与列表选择</p></div><span class="pill">03 / CHOICE</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Check boxes</div><p class="demo-desc">独立选项，支持多选</p><div class="stack-sm"><label class="checkline"><input type="checkbox" checked><span>显示通知</span></label><label class="checkline"><input type="checkbox"><span>自动更新</span></label><label class="checkline"><input type="checkbox" checked><span>同步设置</span></label><label class="checkline"><input type="checkbox" disabled><span>不可用选项</span></label></div></article>
+        <article class="demo"><div class="demo-title">Radio buttons</div><p class="demo-desc">互斥选择，同组只能选一个</p><div class="stack-sm"><label class="checkline"><input type="radio" name="themeMode" value="light" checked><span>浅色主题</span></label><label class="checkline"><input type="radio" name="themeMode" value="dark"><span>深色主题</span></label><label class="checkline"><input type="radio" name="themeMode" value="system"><span>跟随系统（演示）</span></label></div><p class="field-help" id="radioStatus">当前选择：浅色主题</p></article>
+        <article class="demo"><div class="demo-title">Toggle switches</div><p class="demo-desc">适合即时生效的开 / 关设置</p><div class="stack"><label class="toggle"><input type="checkbox" id="wifiToggle" checked><span class="toggle-track"></span><span>Wi-Fi</span></label><label class="toggle"><input type="checkbox" id="bluetoothToggle"><span class="toggle-track"></span><span>蓝牙</span></label><label class="toggle"><input type="checkbox" disabled><span class="toggle-track"></span><span>禁用状态</span></label></div><p class="field-help" id="toggleOutput" aria-live="polite">Wi-Fi 已开启。</p></article>
+        <article class="demo"><div class="demo-title">Choice chips & tags</div><p class="demo-desc">紧凑的筛选项与可移除标签</p><div class="sample" id="chips"><button class="btn secondary small chip" aria-pressed="true">全部</button><button class="btn secondary small chip" aria-pressed="false">应用</button><button class="btn secondary small chip" aria-pressed="false">系统</button><button class="btn secondary small chip" aria-pressed="false">媒体</button></div><div class="sample" style="margin-top:18px" id="tags"><span class="tag"><button type="button" class="tag-label" aria-pressed="false">Simple</button><button type="button" class="tag-remove" aria-label="移除 Simple">×</button></span><span class="tag"><button type="button" class="tag-label" aria-pressed="false">Web</button><button type="button" class="tag-remove" aria-label="移除 Windows Phone">×</button></span><span class="tag"><button type="button" class="tag-label" aria-pressed="false">HTML</button><button type="button" class="tag-remove" aria-label="移除 HTML">×</button></span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="range">
+      <div class="section-head"><div><h2>Range & progress</h2><p>连续值、评级、进度与加载反馈</p></div><span class="pill">04 / VALUE</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Slider</div><p class="demo-desc">拖动滑块，数值即时更新</p><div class="stack-sm"><div class="row"><label for="volume" style="flex:1">音量</label><output class="range-value" id="volumeValue">65</output></div><input class="range" type="range" id="volume" min="0" max="100" value="65"><div class="row"><span class="caption">0</span><span class="spacer"></span><span class="caption">100</span></div></div><div class="stack-sm" style="margin-top:18px"><div class="row"><label for="brightness" style="flex:1">亮度</label><output class="range-value" id="brightnessValue">40%</output></div><input class="range" type="range" id="brightness" min="0" max="100" value="40"></div></article>
+        <article class="demo"><div class="demo-title">Progress bar</div><p class="demo-desc">确定进度与不确定进度</p><div class="stack"><div><div class="row" style="margin-bottom:8px"><span>下载中</span><output class="range-value" id="progressValue">62%</output><span class="spacer"></span><button class="btn flat small" id="progressNext">推进</button></div><div class="progress" id="progress"><span style="--progress:62%"></span></div></div><div><div class="caption" style="margin-bottom:8px">后台任务</div><div class="progress indeterminate"><span></span></div></div><div class="row"><div class="spinner" aria-label="正在加载"></div><span class="caption">正在同步…</span></div></div></article>
+        <article class="demo"><div class="demo-title">Rating</div><p class="demo-desc">点击星星选择 1–5 星</p><div class="row"><div class="rating" id="rating" role="group" aria-label="评分"><button type="button" data-value="1" aria-label="1 星">★</button><button type="button" data-value="2" aria-label="2 星">★</button><button type="button" data-value="3" aria-label="3 星">★</button><button type="button" data-value="4" aria-label="4 星">★</button><button type="button" data-value="5" aria-label="5 星">★</button></div><span class="caption" id="ratingValue">未评分</span></div></article>
+        <article class="demo"><div class="demo-title">Stepper</div><p class="demo-desc">数值增减与数量调整</p><div class="row"><button class="btn secondary square" id="stepDown" aria-label="减少">−</button><output id="stepValue" style="font-size:28px;min-width:42px;text-align:center">3</output><button class="btn secondary square" id="stepUp" aria-label="增加">＋</button><span class="caption">件</span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="navigation">
+      <div class="section-head"><div><h2>Navigation</h2><p>标签页、Pivot、面包屑与折叠菜单</p></div><span class="pill">05 / NAVIGATION</span></div>
+      <div class="grid">
+        <article class="demo full"><div class="demo-title">Tabs</div><p class="demo-desc">桌面端分组内容切换</p><div class="tabs" role="tablist" aria-label="示例标签页"><button role="tab" aria-selected="true" data-tab="overview">概览</button><button role="tab" aria-selected="false" data-tab="details">详细信息</button><button role="tab" aria-selected="false" data-tab="settings">设置</button></div><div class="tab-panel" id="tabPanel" role="tabpanel">这是概览面板。标签切换会更新当前内容。</div></article>
+        <article class="demo full"><div class="demo-title">Pivot / panorama-style navigation</div><p class="demo-desc">Windows Phone 风格的横向章节导航</p><div class="pivot"><div class="pivot-head" role="tablist" aria-label="Pivot"><button aria-selected="true" data-pivot="messages">消息 <span class="badge">3</span></button><button aria-selected="false" data-pivot="recent">最近</button><button aria-selected="false" data-pivot="favorites">收藏</button><button aria-selected="false" data-pivot="missed">未接</button></div><div class="pivot-body" id="pivotBody">你有 3 条未读消息。选择其他章节查看不同内容。</div></div></article>
+        <article class="demo"><div class="demo-title">Breadcrumbs</div><p class="demo-desc">表示当前位置与上级层级</p><nav class="breadcrumb" aria-label="面包屑"><a href="#buttons">主页</a><span>›</span><a href="#navigation">控件</a><span>›</span><b>导航</b></nav></article>
+        <article class="demo"><div class="demo-title">Accordion</div><p class="demo-desc">展开 / 收起辅助说明</p><div class="accordion-item"><button class="accordion-trigger" aria-expanded="true">Metro（此处省略2个Design）和Simple有什么关系？ <span>−</span></button><div class="accordion-panel">Metro Design是一种强调内容、清晰排版、直接操作与简洁视觉层级的设计语言，Simpled Design在原有的基础上做了一些<del>  糟蹋  </del>改良</div></div><div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">什么是 Pivot？ <span>＋</span></button><div class="accordion-panel" hidden>Pivot 通过横向章节切换内容，是 Windows Phone 常见的导航模式。</div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="section-head"><div><h2>Lists & data</h2><p>列表项、徽标、状态标签与数据表格</p></div><span class="pill">06 / CONTENT</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">List view</div><p class="demo-desc">可选择列表行</p><ul class="list" id="listView"><li tabindex="0" role="button" aria-pressed="false"><span class="list-icon">✉</span><span style="flex:1">邮件<span class="list-sub">3 封未读消息</span></span><span class="badge">3</span></li><li tabindex="0" role="button" aria-pressed="false"><span class="list-icon" style="background:#008a00">♫</span><span style="flex:1">音乐<span class="list-sub">最近播放</span></span><span>›</span></li><li tabindex="0" role="button" aria-pressed="false"><span class="list-icon" style="background:#e3a21a">⚙</span><span style="flex:1">设置<span class="list-sub">系统偏好</span></span><span>›</span></li></ul><p class="field-help" id="listStatus">点击列表项进行选择。</p></article>
+        <article class="demo"><div class="demo-title">Badges & status</div><p class="demo-desc">低调、紧凑的状态表达</p><div class="sample"><span class="badge">新消息 3</span><span class="tag">在线 <span style="color:var(--success)">●</span></span><span class="tag">同步中 <span class="spinner" style="width:13px;height:13px;border-width:2px"></span></span><span class="tag">已保存 ✓</span></div><div class="stack-sm" style="margin-top:20px"><div class="callout">提示：这是普通信息提示。</div><div class="callout warning">注意：此操作可能需要确认。</div><div class="callout danger">错误：无法完成当前操作。</div></div></article>
+        <article class="demo full"><div class="demo-title">Data table</div><p class="demo-desc">简洁表格、行悬停与状态列</p><div class="table-wrap"><table><thead><tr><th>名称</th><th>类型</th><th>状态</th><th>大小</th></tr></thead><tbody><tr><td>Settings</td><td>系统</td><td><span style="color:var(--success)">● 已启用</span></td><td>2.4 MB</td></tr><tr><td>Photos</td><td>媒体</td><td><span style="color:var(--success)">● 已同步</span></td><td>18.2 MB</td></tr><tr><td>Updates</td><td>服务</td><td><span style="color:var(--warning)">● 等待中</span></td><td>—</td></tr></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="section-head"><div><h2>Feedback</h2><p>消息、工具提示与状态反馈</p></div><span class="pill">07 / FEEDBACK</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Tooltips</div><p class="demo-desc">悬停或键盘聚焦图标查看提示</p><div class="sample"><button class="btn square secondary" title="新建项目" aria-label="新建项目">＋</button><button class="btn square secondary" title="刷新内容" aria-label="刷新内容">↻</button><button class="btn square secondary" title="更多选项" aria-label="更多选项">⋯</button></div></article>
+        <article class="demo"><div class="demo-title">Toast notifications</div><p class="demo-desc">短暂反馈，不打断当前流程</p><div class="sample"><button class="btn" id="showToast">显示通知</button><button class="btn secondary" id="showSuccess">普通通知</button><button class="btn secondary" id="showWarning">警告通知</button><button class="btn secondary" id="showError">错误通知</button></div></article>
+        <article class="demo"><div class="demo-title">Inline validation</div><p class="demo-desc">提交表单后显示校验结果</p><form id="validationForm" class="stack"><div><label class="field-label" for="validateEmail">邮箱地址</label><input class="field" id="validateEmail" type="email" placeholder="name@example.com" required><div class="field-help" id="emailHelp">请输入可用的邮箱地址。</div></div><div class="row"><button class="btn" type="submit">验证</button><span id="validationResult" class="caption" aria-live="polite"></span></div></form></article>
+        <article class="demo"><div class="demo-title">Keyboard & accessibility</div><p class="demo-desc">键盘操作和可读状态</p><div class="callout">使用 Tab 移动焦点，Enter / Space 激活按钮。所有主要控件保留原生语义与可见焦点样式。</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="overlays">
+      <div class="section-head"><div><h2>Overlays</h2><p>对话框、菜单与浮层</p></div><span class="pill">08 / LAYERS</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">ContentDialog</div><p class="demo-desc">居中显示，淡入淡出</p><button class="btn" id="openDialog">打开 ContentDialog</button></article>
+        <article class="demo"><div class="demo-title">Bottom ContentDialog</div><p class="demo-desc">底部弹出</p><button class="btn secondary" id="openBottomDialog">打开 Bottom ContentDialog</button></article>
+        <article class="demo"><div class="demo-title">Context menu</div><p class="demo-desc">命令列表与分隔线</p><button class="btn secondary" id="menuToggle">显示菜单 ▾</button><div id="contextMenu" class="menu" hidden style="margin-top:12px"><button data-toast="打开命令">↗ 打开</button><button data-toast="重命名命令">✎ 重命名</button><button data-toast="复制命令">▢ 复制</button><hr><button data-toast="删除命令">× 删除</button></div></article>
+        <article class="demo"><div class="demo-title">ComboBox</div><p class="demo-desc">根据最长选项自动调整宽度；点击后在控件原位切换选择视图</p><p class="demo-desc" style="color: red;">ComboBox在此处展示可能存在Bug，且尚不成熟，更推荐使用左侧的Context menu</p></p><div class="combobox" id="overlayCombo" style="max-width:100%"><button type="button" class="combobox-trigger" id="overlayComboTrigger" role="combobox" aria-label="Overlays ComboBox" aria-haspopup="listbox" aria-expanded="false" aria-controls="overlayComboPopup"><span class="combobox-value" id="overlayComboValue">居中 ContentDialog</span><span class="combobox-arrow" aria-hidden="true"><span class="combobox-chevron"></span></span></button><div class="combobox-popup" id="overlayComboPopup" role="listbox" hidden><button type="button" class="combobox-option" role="option" aria-selected="true" tabindex="-1" data-value="center"><span>居中 ContentDialog</span></button><button type="button" class="combobox-option" role="option" aria-selected="false" tabindex="-1" data-value="bottom"><span>Bottom ContentDialog</span></button><button type="button" class="combobox-option" role="option" aria-selected="false" tabindex="-1" data-value="menu"><span>Context menu</span></button></div><input type="hidden" id="overlayComboValueField" value="center"></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="misc">
+      <div class="section-head"><div><h2>Other controls</h2><p>颜色、文件选择、日期与开发者信息</p></div><span class="pill">09 / UTILITIES</span></div>
+      <div class="grid">
+        <article class="demo"><div class="demo-title">Accent color</div><p class="demo-desc">切换强调色</p><div class="sample" id="swatches"><button class="color-swatch" style="background:#0078d7" data-color="#0078d7" aria-label="蓝色" aria-pressed="true"></button><button class="color-swatch" style="background:#008a00" data-color="#008a00" aria-label="绿色" aria-pressed="false"></button><button class="color-swatch" style="background:#e51400" data-color="#e51400" aria-label="红色" aria-pressed="false"></button><button class="color-swatch" style="background:#603cba" data-color="#603cba" aria-label="紫色" aria-pressed="false"></button><button class="color-swatch" style="background:#f0a30a" data-color="#f0a30a" aria-label="橙色" aria-pressed="false"></button><button class="color-swatch" style="background:#00aba9" data-color="#00aba9" aria-label="青色" aria-pressed="false"></button></div></article>
+        <article class="demo"><div class="demo-title">File upload</div><p class="demo-desc">文件选择</p><label class="btn secondary" for="fileInput" style="display:inline-flex;align-items:center">选择文件…</label><input id="fileInput" type="file" hidden><p class="field-help" id="fileName" aria-live="polite">尚未选择文件。</p></article>
+        <article class="demo full"><div class="demo-title">Design tokens</div><p class="demo-desc">通过 CSS variables 统一调整控件主题</p><div class="table-wrap"><table><thead><tr><th>Token</th><th>用途</th><th>当前值</th></tr></thead><tbody><tr><td><span class="code">--accent</span></td><td>主要强调色 / Focus</td><td id="tokenAccent">#0078d7</td></tr><tr><td><span class="code">--bg</span></td><td>页面背景</td><td>由主题控制</td></tr><tr><td><span class="code">--panel</span></td><td>控件容器背景</td><td>由主题控制</td></tr><tr><td><span class="code">--line</span></td><td>边框与分隔线</td><td>由主题控制</td></tr><tr><td><span class="code">--font</span></td><td>系统字体栈</td><td>Segoe UI / Microsoft YaHei</td></tr></tbody></table></div></article>
+      </div>
+    </section>
+
+    <footer class="footer"><span>基于HTML/CSS/JavaScript</span><span>Copyright(c) 2026 MsintX, Some Rights Reserved.</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="dialogBackdrop" role="presentation">
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
+    <h3 id="dialogTitle">ContentDialog</h3>
+    <p id="dialogDesc">这是一个普通的ContentDialog</p>
+    <div class="dialog-actions"><button class="btn secondary" id="cancelDialog">取消</button><button class="btn" id="confirmDialog">确认</button></div>
+  </section>
+</div>
+<div class="modal-backdrop bottom-dialog-backdrop" id="bottomDialogBackdrop" role="presentation">
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="bottomDialogTitle" aria-describedby="bottomDialogDesc">
+    <h3 id="bottomDialogTitle">Bottom ContentDialog</h3>
+    <p id="bottomDialogDesc">顾名思义，这是ContentDialog的底部版本，通常用于应用首次启动的政策同意等</p>
+    <div class="dialog-actions"><button class="btn secondary" id="cancelBottomDialog">取消</button><button class="btn" id="confirmBottomDialog">确认</button></div>
+  </section>
+</div>
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-relevant="additions removals"></div>
+
+<script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const toastStack = $('#toastStack');
+  const toastTimers = new WeakMap();
+  function animateStackShift(previousTops) {
+    previousTops.forEach(({el, top}) => {
+      if (!el.isConnected) return;
+      const newTop = el.getBoundingClientRect().top;
+      const delta = top - newTop;
+      if (!delta) return;
+      el.style.transition = 'none';
+      el.style.setProperty('--toast-y', `${delta}px`);
+      el.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        if (!el.isConnected) return;
+        el.style.transition = '';
+        el.style.setProperty('--toast-y', '0px');
+      });
+    });
+  }
+  function dismissToast(el) {
+    if (!el || el.classList.contains('leaving')) return;
+    clearTimeout(toastTimers.get(el));
+    const finish = () => {
+      if (!el.isConnected) return;
+      const remaining = $$('.toast', toastStack).filter(item => item !== el).map(item => ({el:item, top:item.getBoundingClientRect().top}));
+      el.remove();
+      animateStackShift(remaining);
+    };
+    // Use a dedicated keyframe animation so FLIP stack transitions cannot suppress the exit motion.
+    el.addEventListener('animationend', e => {
+      if (e.target === el && e.animationName === 'toastSlideOut') finish();
+    });
+    el.classList.add('leaving');
+    // Fallback for reduced-motion settings or browsers that skip animationend.
+    setTimeout(finish, 320);
+  }
+  function toast(message, kind='info') {
+    const previous = $$('.toast:not(.leaving)', toastStack).map(el => ({el, top:el.getBoundingClientRect().top}));
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind === 'warning' ? ' toast-warning' : kind === 'error' ? ' toast-error' : '');
+    el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    const text = document.createElement('div');
+    text.className = 'toast-message';
+    text.textContent = String(message);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'toast-close';
+    close.setAttribute('aria-label', '关闭通知');
+    close.innerHTML = '&times;';
+    close.addEventListener('click', () => dismissToast(el));
+    el.append(text, close);
+    el.style.setProperty('--toast-x', '0px');
+    el.style.setProperty('--toast-y', '0px');
+    toastStack.insertBefore(el, toastStack.firstChild);
+    animateStackShift(previous);
+    // Intentional: new notifications appear immediately with no entrance animation.
+    toastTimers.set(el, setTimeout(() => dismissToast(el), 3600));
+    return el;
+  }
+  document.addEventListener('click', e => {
+    const button = e.target.closest('[data-toast]');
+    if (button) toast(button.dataset.toast);
+  });
+
+  // Theme and accent
+  $('#themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    $('#themeToggle').textContent = root.dataset.theme === 'dark' ? '☾' : '☼';
+    toast(root.dataset.theme === 'dark' ? '已切换深色主题' : '已切换浅色主题');
+  });
+  const accents = ['#0078d7','#008a00','#e51400','#603cba','#f0a30a','#00aba9'];
+  let accentIndex = 0;
+  function setAccent(color) {
+    document.documentElement.style.setProperty('--accent', color);
+    const darker = color === '#f0a30a' ? '#c88700' : color === '#00aba9' ? '#008e8c' : color === '#008a00' ? '#006f00' : color === '#e51400' ? '#c10f00' : color === '#603cba' ? '#4d2e9c' : '#006cc1';
+    document.documentElement.style.setProperty('--accent-hover', darker);
+    const soft = color === '#f0a30a' ? '#fff0cc' : color === '#00aba9' ? '#d5f2f1' : color === '#008a00' ? '#dff1df' : color === '#e51400' ? '#f9dfdc' : color === '#603cba' ? '#e9e1fa' : '#dceefb';
+    document.documentElement.style.setProperty('--accent-soft', soft);
+    $('#tokenAccent').textContent = color;
+    $$('.color-swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
+  }
+  $('#accentToggle').addEventListener('click', () => {
+    accentIndex = (accentIndex + 1) % accents.length;
+    setAccent(accents[accentIndex]);
+    toast('强调色已切换');
+  });
+  $$('.color-swatch').forEach(b => b.addEventListener('click', () => setAccent(b.dataset.color)));
+
+  // Toggle buttons
+  const toggleNames = {boldBtn:'粗体', italicBtn:'斜体', pinBtn:'固定'};
+  Object.keys(toggleNames).forEach(id => {
+    const b = $('#'+id);
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('toggled', on);
+      $('#toggleStatus').textContent = toggleNames[id] + (on ? '：已启用' : '：已关闭');
+    });
+  });
+  function bindMenu(triggerId, menuId) {
+    const trigger = $('#'+triggerId), menu = $('#'+menuId);
+    trigger.addEventListener('click', () => {
+      menu.hidden = !menu.hidden;
+      trigger.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    document.addEventListener('click', e => {
+      if (!menu.contains(e.target) && !trigger.contains(e.target)) menu.hidden = true;
+    });
+  }
+  bindMenu('splitMenuBtn','splitMenu');
+  bindMenu('menuToggle','contextMenu');
+
+  // Password visibility toggle: preserve the current value and update accessible state.
+  const passwordField = $('#passwordField');
+  const revealPassword = $('#revealPassword');
+  revealPassword.setAttribute('aria-pressed', 'false');
+  revealPassword.addEventListener('click', () => {
+    const reveal = passwordField.type === 'password';
+    passwordField.type = reveal ? 'text' : 'password';
+    revealPassword.textContent = reveal ? '隐藏' : '显示';
+    revealPassword.setAttribute('aria-pressed', String(reveal));
+  });
+
+  // Search
+  $('#searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#searchInput').value.trim();
+    if (!q) { $('#searchResult').textContent = '请输入要搜索的内容。'; return; }
+    const matches = $$('main .demo').filter(d => d.innerText.toLowerCase().includes(q.toLowerCase()));
+    $('#searchResult').textContent = `搜索“${q}”：在 ${matches.length} 个控件示例中找到匹配内容。`;
+    if (matches[0]) matches[0].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // Radio theme demo
+  $$('input[name="themeMode"]').forEach(r => r.addEventListener('change', () => {
+    $('#radioStatus').textContent = '当前选择：' + ({light:'浅色主题',dark:'深色主题',system:'跟随系统（演示）'}[r.value]);
+    if (r.value === 'light' || r.value === 'dark') {
+      document.documentElement.dataset.theme = r.value;
+      $('#themeToggle').textContent = r.value === 'dark' ? '☾' : '☼';
+    }
+  }));
+  // Switches
+  function updateSwitches() {
+    $('#toggleOutput').textContent = 'Wi-Fi ' + ($('#wifiToggle').checked ? '已开启' : '已关闭') + '；蓝牙 ' + ($('#bluetoothToggle').checked ? '已开启' : '已关闭') + '。';
+  }
+  $('#wifiToggle').addEventListener('change', updateSwitches);
+  $('#bluetoothToggle').addEventListener('change', updateSwitches);
+
+  // Choice chips: selection persists after release; active/pressed appearance temporarily overrides it.
+  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    toast('筛选条件：' + chip.textContent.trim());
+  }));
+  // Tags: click the label to toggle selection; the separate × button removes the tag.
+  $('#tags').addEventListener('click', e => {
+    const remove = e.target.closest('.tag-remove');
+    if (remove) {
+      const tag = remove.closest('.tag');
+      const name = tag.querySelector('.tag-label')?.textContent.trim() || '标签';
+      tag.remove();
+      toast(name + ' 已移除');
+      return;
+    }
+    const label = e.target.closest('.tag-label');
+    if (label) {
+      const selected = label.getAttribute('aria-pressed') !== 'true';
+      label.setAttribute('aria-pressed', String(selected));
+      toast(label.textContent.trim() + (selected ? ' 已选择' : ' 已取消选择'));
+    }
+  });
+
+  // Sliders and progress
+  [['volume','volumeValue',''],['brightness','brightnessValue','%']].forEach(([id,out,suffix]) => {
+    const updateRange = e => { const pct = ((Number(e.target.value)-Number(e.target.min||0))/(Number(e.target.max||100)-Number(e.target.min||0)))*100; e.target.style.setProperty('--range-fill', pct+'%'); $('#'+out).textContent = e.target.value + suffix; }; $('#'+id).style.setProperty('--range-fill', ($('#'+id).value/($('#'+id).max||100)*100)+'%'); $('#'+id).addEventListener('input', updateRange);
+  });
+  let progress = 62;
+  $('#progressNext').addEventListener('click', () => {
+    progress = progress >= 100 ? 0 : Math.min(100, progress + 13);
+    $('#progress').firstElementChild.style.setProperty('--progress', progress+'%');
+    $('#progressValue').textContent = progress+'%';
+  });
+  // Rating
+  let rating = 0;
+  function drawRating() {
+    $$('#rating button').forEach(b => {
+      const on = Number(b.dataset.value) <= rating;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    $('#ratingValue').textContent = rating ? `${rating} / 5` : '未评分';
+  }
+  $$('#rating button').forEach(b => b.addEventListener('click', () => { rating = Number(b.dataset.value); drawRating(); }));
+  // Stepper
+  let step = 3;
+  function drawStep() { $('#stepValue').textContent = step; $('#stepDown').disabled = step <= 0; $('#stepUp').disabled = step >= 99; }
+  $('#stepDown').addEventListener('click', () => { step = Math.max(0,step-1); drawStep(); });
+  $('#stepUp').addEventListener('click', () => { step = Math.min(99,step+1); drawStep(); });
+
+  // Directional Tabs / Pivot: old view exits one way while new view enters from the opposite side.
+  const slideSwapTimers = new WeakMap();
+  function slideSwap(panel, text, direction) {
+    const previous = slideSwapTimers.get(panel);
+    // If another selection arrives mid-animation, settle the in-flight target first.
+    // This prevents stale layers from stacking or inheriting an intermediate transform.
+    if (previous) {
+      window.clearTimeout(previous.timer);
+      panel.replaceChildren(document.createTextNode(previous.targetText));
+      panel.dataset.currentText = previous.targetText;
+      panel.style.minHeight = '';
+      slideSwapTimers.delete(panel);
+    }
+    const currentText = panel.dataset.currentText || panel.textContent;
+    if (currentText === text) return;
+
+    const startingHeight = panel.getBoundingClientRect().height;
+    const old = document.createElement('div');
+    old.textContent = currentText;
+    old.className = direction === 'left' ? 'slide-old-left' : 'slide-old-right';
+    // The parent has 16px top padding. Match it so the outgoing text does not jump upward.
+    Object.assign(old.style, { position: 'absolute', top: '16px', left: '0', right: '0', width: '100%' });
+
+    const incoming = document.createElement('div');
+    incoming.textContent = text;
+    // The incoming view starts at the opposite edge; both views travel in the same horizontal direction.
+    incoming.className = direction === 'left' ? 'slide-new-right' : 'slide-new-left';
+    Object.assign(incoming.style, { position: 'relative', width: '100%' });
+
+    panel.dataset.currentText = text;
+    panel.replaceChildren(old, incoming);
+    // Hold the viewport at the larger height through the movement to avoid vertical layout jumps.
+    panel.style.minHeight = Math.max(startingHeight, panel.scrollHeight, 52) + 'px';
+
+    const state = { timer: null, targetText: text };
+    state.timer = window.setTimeout(() => {
+      panel.replaceChildren(document.createTextNode(text));
+      panel.style.minHeight = '';
+      slideSwapTimers.delete(panel);
+    }, 240);
+    slideSwapTimers.set(panel, state);
+  }
+  const tabCopy = {
+    overview:'这是概览面板。标签切换会更新当前内容。',
+    details:'详细信息面板：使用明确的层级呈现补充内容，不需要额外装饰。',
+    settings:'设置面板：用户可以在这里调整偏好，并立即看到控件状态变化。'
+  };
+  let activeTabIndex = 0;
+  const tabKeys = ['overview','details','settings'];
+  $$('[data-tab]').forEach((tab, index) => tab.addEventListener('click', () => {
+    if (index === activeTabIndex) return;
+    const direction = index > activeTabIndex ? 'left' : 'right';
+    activeTabIndex = index;
+    $$('[data-tab]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    slideSwap($('#tabPanel'), tabCopy[tab.dataset.tab], direction);
+  }));
+  const pivotCopy = {
+    messages:'你有 3 条未读消息。选择其他章节查看不同内容。',
+    recent:'最近活动：你刚刚查看了控件目录。',
+    favorites:'收藏内容：这里显示已保存的项目。',
+    missed:'未接项目：目前没有未接记录。'
+  };
+  const pivotKeys = ['messages','recent','favorites','missed'];
+  let activePivotIndex = 0;
+  $$('[data-pivot]').forEach((tab, index) => tab.addEventListener('click', () => {
+    if (index === activePivotIndex) return;
+    const direction = index > activePivotIndex ? 'left' : 'right';
+    activePivotIndex = index;
+    $$('[data-pivot]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    slideSwap($('#pivotBody'), pivotCopy[tab.dataset.pivot], direction);
+  }));
+  // Accordion
+  $$('.accordion-trigger').forEach(trigger => trigger.addEventListener('click', () => {
+    const panel = trigger.nextElementSibling;
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+    trigger.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+    trigger.lastElementChild.textContent = open ? '＋' : '−';
+  }));
+  function initComboBox(combo) {
+    const trigger = $('.combobox-trigger', combo);
+    const popup = $('.combobox-popup', combo);
+    const valueLabel = $('.combobox-value', combo);
+    const hiddenId = combo.id === 'selectCombo' ? 'selectField' : (combo.id === 'overlayCombo' ? 'overlayComboValueField' : combo.dataset.valueTarget);
+    const hiddenValue = hiddenId ? $('#'+hiddenId) : null;
+    const options = $$('.combobox-option', popup);
+    if (!trigger || !popup || !valueLabel || !options.length) return;
+    let selectedIndex = Math.max(0, options.findIndex(option => option.getAttribute('aria-selected') === 'true'));
+    let activeIndex = selectedIndex;
+    let closeTimer = null;
+
+    function sizeToLongestItem() {
+      // Respect an explicit inline width or data-width supplied by the page author.
+      if (combo.dataset.width) {
+        combo.style.width = combo.dataset.width;
+        combo.dataset.autoSized = 'false';
+        return;
+      }
+      if (combo.style.width && combo.dataset.autoSized !== 'true') return;
+      const cs = getComputedStyle(trigger);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.font = cs.font;
+      const longest = Math.max(...options.map(option => ctx.measureText(option.textContent.trim()).width));
+      // Text + left/right padding + arrow area + borders; 128px keeps the compact reference default.
+      const width = Math.max(128, Math.ceil(longest + 9*2 + 22 + 4));
+      combo.style.width = `${width}px`;
+      combo.dataset.autoSized = 'true';
+    }
+
+    function setActive(index, focusOption = true) {
+      activeIndex = (index + options.length) % options.length;
+      options.forEach((option, i) => {
+        option.classList.toggle('is-active', i === activeIndex);
+        option.tabIndex = -1;
+      });
+      const active = options[activeIndex];
+      trigger.setAttribute('aria-activedescendant', active.id || '');
+      active.scrollIntoView({block:'nearest'});
+      if (focusOption) active.focus({preventScroll:true});
+    }
+
+    function open(preferIndex = selectedIndex) {
+      clearTimeout(closeTimer);
+      sizeToLongestItem();
+      popup.classList.remove('is-closing');
+      combo.classList.add('open');
+      combo.closest('.demo')?.classList.add('combo-host-open');
+      popup.hidden = false;
+      popup.style.animation = 'none';
+      void popup.offsetWidth;
+      popup.style.animation = '';
+      trigger.setAttribute('aria-expanded', 'true');
+      setActive(preferIndex, true);
+    }
+
+    function close(restoreFocus = false) {
+      if (popup.hidden) return;
+      combo.classList.remove('open');
+      combo.closest('.demo')?.classList.remove('combo-host-open');
+      popup.classList.add('is-closing');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.removeAttribute('aria-activedescendant');
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        popup.hidden = true;
+        popup.classList.remove('is-closing');
+      }, 160);
+      if (restoreFocus) trigger.focus({preventScroll:true});
+    }
+
+    function choose(index) {
+      selectedIndex = index;
+      const option = options[index];
+      valueLabel.textContent = option.textContent.trim();
+      if (hiddenValue) hiddenValue.value = option.dataset.value || option.textContent.trim();
+      options.forEach((item, i) => item.setAttribute('aria-selected', String(i === index)));
+      close(true);
+    }
+
+    sizeToLongestItem();
+    trigger.addEventListener('click', () => popup.hidden ? open() : close(true));
+    trigger.addEventListener('keydown', e => {
+      if (['ArrowDown','ArrowUp','Enter',' '].includes(e.key)) {
+        e.preventDefault();
+        if (popup.hidden) open(e.key === 'ArrowUp' ? selectedIndex - 1 : selectedIndex);
+        else setActive(activeIndex + (e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0), true);
+      } else if (e.key === 'Home') { e.preventDefault(); open(0); }
+      else if (e.key === 'End') { e.preventDefault(); open(options.length - 1); }
+      else if (e.key === 'Escape' && !popup.hidden) { e.preventDefault(); close(true); }
+    });
+    options.forEach((option, index) => {
+      if (!option.id) option.id = `${combo.id || 'combo'}Option${index}`;
+      option.addEventListener('click', () => choose(index));
+      option.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault(); setActive(index + (e.key === 'ArrowDown' ? 1 : -1), true);
+        } else if (e.key === 'Home') { e.preventDefault(); setActive(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); setActive(options.length - 1, true); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(index); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+        else if (e.key === 'Tab') close(false);
+      });
+      option.addEventListener('pointermove', () => { activeIndex = index; });
+    });
+    document.addEventListener('pointerdown', e => {
+      if (!combo.contains(e.target) && !popup.hidden) close(false);
+    });
+    window.addEventListener('resize', () => {
+      if (combo.dataset.autoSized === 'true') {
+        combo.style.width = '';
+        combo.dataset.autoSized = 'false';
+        sizeToLongestItem();
+      }
+    });
+  }
+  $$('.combobox').forEach(initComboBox);
+
+  // Selectable list
+  $$('#listView li').forEach(item => {
+    const select = () => {
+      $$('#listView li').forEach(li => { li.style.background=''; li.setAttribute('aria-pressed','false'); });
+      item.style.background = 'var(--accent-soft)';
+      item.setAttribute('aria-pressed','true');
+      $('#listStatus').textContent = '已选择：' + item.innerText.replace(/\s+/g,' ').trim();
+    };
+    item.addEventListener('click', select);
+    item.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+  });
+
+  // Toast examples
+  $('#showToast').addEventListener('click', () => toast('这是一条普通通知。'));
+  $('#showSuccess').addEventListener('click', () => toast('这是一条普通主题色通知。','success'));
+  $('#showWarning').addEventListener('click', () => toast('请注意：这是一条警告通知。','warning'));
+  $('#showError').addEventListener('click', () => toast('操作失败，请重试。','error'));
+
+  // Form validation
+  $('#validationForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#validateEmail');
+    if (input.checkValidity()) {
+      input.classList.remove('error');
+      $('#emailHelp').textContent = '邮箱格式正确。';
+      $('#emailHelp').style.color = 'var(--success)';
+      $('#validationResult').textContent = '验证通过 ✓';
+      toast('邮箱验证通过','success');
+    } else {
+      input.classList.add('error');
+      $('#emailHelp').textContent = '请输入有效的邮箱地址。';
+      $('#emailHelp').style.color = 'var(--danger)';
+      $('#validationResult').textContent = '请检查输入';
+      input.reportValidity();
+    }
+  });
+
+  // Centered and bottom ContentDialogs, each with independent focus restoration.
+  function setupDialog(backdropId, openId, cancelId, confirmId, successMessage) {
+    const backdrop = $('#'+backdropId);
+    let previousFocus = null;
+    const open = () => { previousFocus = document.activeElement; backdrop.classList.add('open'); $('#'+cancelId).focus(); };
+    const close = () => { backdrop.classList.remove('open'); if (previousFocus) previousFocus.focus(); };
+    $('#'+openId).addEventListener('click', open);
+    $('#'+cancelId).addEventListener('click', close);
+    $('#'+confirmId).addEventListener('click', () => { close(); toast(successMessage,'success'); });
+    backdrop.addEventListener('click', e => { if(e.target === backdrop) close(); });
+    return {backdrop, close};
+  }
+  const centerDialog = setupDialog('dialogBackdrop','openDialog','cancelDialog','confirmDialog','已确认演示操作');
+  const bottomDialog = setupDialog('bottomDialogBackdrop','openBottomDialog','cancelBottomDialog','confirmBottomDialog','已确认底部对话框操作');
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      if(centerDialog.backdrop.classList.contains('open')) centerDialog.close();
+      if(bottomDialog.backdrop.classList.contains('open')) bottomDialog.close();
+    }
+  });
+
+  // File input
+  $('#fileInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    $('#fileName').textContent = file ? `${file.name} · ${(file.size/1024).toFixed(1)} KB` : '尚未选择文件。';
+  });
+
+  // Active navigation tracking
+  const navLinks = $$('#nav a');
+  const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.hash === '#'+entry.target.id));
+      });
+    }, {rootMargin:'-18% 0px -70% 0px'});
+    sections.forEach(s => observer.observe(s));
+  }
+})();
+</script>
+</body>
+</html>
