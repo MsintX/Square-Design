@@ -39,7 +39,7 @@
   function toast(message, kind='info') {
     const previous = $$('.sqd-toast:not(.sqd-leaving)', toastStack).map(el => ({el, top:el.getBoundingClientRect().top}));
     const el = document.createElement('div');
-    el.className = 'sqd-toast' + (kind === 'warning' ? ' toast-warning' : kind === 'error' ? ' toast-error' : '');
+    el.className = 'sqd-toast' + (kind === 'warning' ? ' sqd-toast-warning' : kind === 'error' ? ' sqd-toast-error' : '');
     el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
     const text = document.createElement('div');
     text.className = 'sqd-toast-message';
@@ -150,8 +150,8 @@
   $('#bluetoothToggle').addEventListener('change', updateSwitches);
 
   // Choice chips: selection persists after release; active/pressed appearance temporarily overrides it.
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+  $('.sqd-chip').forEach(chip => chip.addEventListener('click', () => {
+    $('.sqd-chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
     toast('筛选条件：' + chip.textContent.trim());
   }));
   // Tags: click the label to toggle selection; the separate × button removes the tag.
@@ -187,7 +187,7 @@
   function drawRating() {
     $$('#rating button').forEach(b => {
       const on = Number(b.dataset.value) <= rating;
-      b.classList.sqd-toggle('on', on);
+      b.classList.toggle('sqd-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
     $('#ratingValue').textContent = rating ? `${rating} / 5` : '未评分';
