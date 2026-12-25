@@ -186,7 +186,11 @@ input.sqd-range::-moz-range-track{
 input.sqd-range::-moz-range-progress{
   background:var(--accent);
 }
-input.sqd-range::-webkit-slider-thumb,
+input.sqd-range::-webkit-slider-thumb{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
 input.sqd-range::-moz-range-thumb{
   border:0!important;
   outline:0!important;
